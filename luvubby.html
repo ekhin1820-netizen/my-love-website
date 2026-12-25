@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas my love</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            margin:0;
+            min-height:100vh;
+            background: #080b19;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: Georgia,serif;
+
+        }
+        .room {
+    position: relative;
+    width: min(95vw, 650px);
+    height: min(90vh, 720px);
+    min-height: 500px;
+    background: #21182b;
+    border: 10px solid #100e20;
+    box-shadow: 0 0 60px #302044;
+    overflow: hidden;
+}
+
+.wall {
+    position: absolute;
+    inset: 0 0 100px;
+    background: #34233b;
+}
+
+.window {
+    position: absolute;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 190px;
+    height: 210px;
+    border: 12px solid #704b54;
+    background: linear-gradient(#101d3b, #293b59);
+}
+
+.moon {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #fff1c5;
+    top: 25px;
+    right: 25px;
+    box-shadow: 0 0 25px #fff1c5;
+}
+
+.floor {
+    position: absolute;
+    bottom: 0;
+    height: 110px;
+    width: 100%;
+    background: #70404b;
+}
+    .tree {
+    position: absolute;
+    bottom: 100px;
+    left: 35px;
+    width: 130px;
+    height: 270px;
+}
+.fireplace {
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 210px;
+    height: 175px;
+    background: #68404a;
+    border: 12px solid #a36a64;
+    box-shadow: 0 0 25px #ff9c4c55;
+    z-index: 2;
+}
+
+.fire {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 95px;
+    background: #261525;
+    overflow: hidden;
+}
+
+.flame {
+    position: absolute;
+    bottom: -8px;
+    left: 22px;
+    width: 45px;
+    height: 75px;
+    background: #ff9b32;
+    border-radius: 50% 50% 25% 25%;
+    animation: flicker .5s infinite alternate;
+    box-shadow: 0 0 25px #ffb12b;
+}
+
+.flame::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+    width: 22px;
+    height: 48px;
+    background: #ffe18a;
+    border-radius: 50%;
+}
+
+@keyframes flicker {
+    from { transform: scaleY(.85) rotate(-4deg); }
+    to { transform: scaleY(1.1) rotate(4deg); }
+}
+.branch {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 65px solid transparent;
+    border-right: 65px solid transparent;
+    border-bottom: 100px solid #1b634b;
+}
+
+.branch.one { top: 0; }
+
+.branch.two {
+    top: 65px;
+    border-left-width: 85px;
+    border-right-width: 85px;
+    border-bottom-width: 115px;
+    border-bottom-color: #19553f;
+}
+
+.branch.three {
+    top: 135px;
+    border-left-width: 105px;
+    border-right-width: 105px;
+    border-bottom-width: 125px;
+    border-bottom-color: #164b39;
+}
+
+.trunk {
+    position: absolute;
+    bottom: -5px;
+    left: 52px;
+    width: 28px;
+    height: 48px;
+    background: #80513c;
+}
+
+.star {
+    position: absolute;
+    top: -28px;
+    left: 52px;
+    color: #ffe48a;
+    font-size: 35px;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #ffe48a; }
+    to { text-shadow: 0 0 25px #ffe48a; }
+}
+.stockings {
+    position: absolute;
+    top: 340px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e8a5a6;
+    font-size: 27px;
+    letter-spacing: 14px;
+    z-index: 3;
+}
+
+.gifts {
+    position: absolute;
+    bottom: 100px;
+    left: 180px;
+    display: flex;
+    align-items: end;
+    gap: 8px;
+    z-index: 3;
+}
+
+.gift {
+    width: 45px;
+    height: 48px;
+    background: #a94458;
+    border: 3px solid #e9b77c;
+    position: relative;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    background: #f6d48b;
+}
+
+.gift.small {
+    height: 35px;
+    background: #326a58;
+}
+
+.ornament {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffcc72;
+    box-shadow: 0 0 12px #ffcc72;
+}
+
+.o1 { top: 85px; left: 35px; }
+.o2 { top: 125px; right: 25px; background: #f48b9c; }
+.o3 { top: 175px; left: 15px; background: #f48b9c; }
+.o4 { top: 210px; right: 20px; }
+.o5 { top: 145px; left: 60px; }
+.message {
+    position: absolute;
+    bottom: 22px;
+    width: 100%;
+    text-align: center;
+    color: #ffe5bd;
+    font-size: clamp(15px, 3vw, 50px);
+    text-shadow: 0 0 12px #ffc77b;
+    animation: glow 2s infinite alternate;
+    z-index: 5;
+}
+
+.snow {
+    position: absolute;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 4;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(750px);
+    }
+}
+    </style>
+    </head>
+    <body>
+        <div class="room">
+            <div class="wall"> </div>
+            <div class="window"> </div>
+            <div class="moon"> </div>
+            <div class="tree">
+    <div class="star">★</div>
+    <div class="branch one"></div>
+    <div class="branch two"></div>
+    <div class="branch three"></div>
+    <div class="trunk"></div>
+    <div class="ornament o1"></div>
+    <div class="ornament o2"></div>
+    <div class="ornament o3"></div>
+    <div class="ornament o4"></div>
+    <div class="ornament o5"></div>
+</div>
+<div class="fireplace">
+    <div class="fire">
+        <div class="flame"></div>
+    </div>
+</div>
+<div class="stockings">♧ ♧ ♧</div>
+
+<div class="gifts">
+    <div class="gift"></div>
+    <div class="gift small"></div>
+    <div class="gift"></div>
+</div>
+            <div class="floor"> </div>
+        <div class="message">
+    Merry Christmas,mg yay 
+    I made something special for you♡
+</div>    
+        </div>
+        <script>
+            const room = document.querySelector(".room");
+
+for (let i = 0; i < 45; i++) {
+const snow = document.createElement("div");
+snow.className = "snow";
+snow.textContent = "❄";
+
+snow.style.left = Math.random() * 100 + "%";
+snow.style.fontSize = (8 + Math.random() * 12) + "px";
+snow.style.opacity = Math.random();
+snow.style.animationDuration = (4 + Math.random() * 7) + "s";
+snow.style.animationDelay = (Math.random() * 8) + "s";
+
+room.appendChild(snow);}
+        </script>
+    </body>
+    </html>
